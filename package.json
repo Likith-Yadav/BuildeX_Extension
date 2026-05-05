@@ -1,0 +1,71 @@
+{
+  "name": "codementor",
+  "displayName": "CodeMentor",
+  "description": "AI-powered Socratic programming tutor for VS Code",
+  "version": "0.1.0",
+  "publisher": "codementor",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "CodeMentor",
+      "properties": {
+        "codementor.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000",
+          "description": "Base URL for the CodeMentor FastAPI backend (no trailing slash). Use 127.0.0.1 on Windows if localhost fails (IPv6 vs IPv4)."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codementor-sidebar",
+          "title": "CodeMentor",
+          "icon": "media/codementor.svg"
+        }
+      ]
+    },
+    "views": {
+      "codementor-sidebar": [
+        {
+          "type": "webview",
+          "id": "codementor.sidebar",
+          "name": "CodeMentor"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codementor.openChat",
+        "title": "CodeMentor: Focus Mentor Panel"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codementor.openChat",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
